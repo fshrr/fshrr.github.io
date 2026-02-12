@@ -22,3 +22,7 @@ pnpm-debug.log*
 
 # jetbrains setting folder
 .idea/
+
+# claude auto-generated context files (not the root CLAUDE.md)
+src/**/CLAUDE.md
+.github/**/CLAUDE.md
