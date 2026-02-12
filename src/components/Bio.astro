@@ -1,0 +1,45 @@
+---
+import SocialIcons from './SocialIcons.astro';
+---
+
+<section class="bio">
+  <div class="bio-item">
+    <span class="label">Currently /</span>
+    <span>Building things on the web</span>
+  </div>
+  <div class="bio-item">
+    <span class="label">Previously /</span>
+    <span>Various software projects</span>
+  </div>
+  <div class="bio-item">
+    <span class="label">Other /</span>
+    <span>Open source, design, writing</span>
+  </div>
+  <SocialIcons class="bio-socials" />
+</section>
+
+<style>
+  .bio {
+    max-width: 42rem;
+    margin: 0 auto;
+    padding: 2rem 1.5rem;
+    border-bottom: 1px solid var(--border-color);
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .bio-item {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+  }
+
+  .label {
+    font-weight: 600;
+    color: var(--text-primary);
+  }
+
+  .bio-socials {
+    margin-top: 0.75rem;
+  }
+</style>

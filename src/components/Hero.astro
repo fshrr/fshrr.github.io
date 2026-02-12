@@ -1,0 +1,99 @@
+---
+interface Props {
+  name: string;
+  roles: string[];
+  location: string;
+  subtitle: string;
+  avatarSrc?: string;
+}
+
+const { name, roles, location, subtitle, avatarSrc } = Astro.props;
+---
+
+<section class="hero">
+  <div class="hero-inner">
+    {avatarSrc && (
+      <div class="hero-avatar">
+        <img src={avatarSrc} alt={name} width="160" height="160" />
+      </div>
+    )}
+    <div class="hero-text">
+      <h1>
+        {name} is a{' '}
+        {roles.map((role, i) => (
+          <>
+            <span class="highlight">{role}</span>
+            {i < roles.length - 1 && ' and '}
+          </>
+        ))}
+        {' '}in {location}.
+      </h1>
+      <p class="subtitle">{subtitle}</p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero {
+    background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end));
+    padding: 3rem 1.5rem;
+  }
+
+  .hero-inner {
+    max-width: 42rem;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+  }
+
+  .hero-avatar {
+    flex-shrink: 0;
+  }
+
+  .hero-avatar img {
+    width: 140px;
+    height: 140px;
+    border-radius: 9999px;
+    object-fit: cover;
+    border: 3px solid rgba(255, 255, 255, 0.3);
+  }
+
+  .hero-text h1 {
+    font-size: 1.5rem;
+    font-weight: 500;
+    color: white;
+    line-height: 1.5;
+    margin: 0;
+  }
+
+  .highlight {
+    display: inline-block;
+    border: 1px solid var(--highlight-border);
+    background: var(--highlight-bg);
+    border-radius: 9999px;
+    padding: 0.1em 0.6em;
+  }
+
+  .subtitle {
+    margin-top: 0.75rem;
+    color: rgba(255, 255, 255, 0.75);
+    font-size: 1rem;
+  }
+
+  @media (max-width: 640px) {
+    .hero-inner {
+      flex-direction: column;
+      text-align: center;
+    }
+
+    .hero-avatar img {
+      width: 110px;
+      height: 110px;
+    }
+
+    .hero-text h1 {
+      font-size: 1.25rem;
+    }
+  }
+</style>
