@@ -1,13 +1,11 @@
 ---
 interface Props {
   name: string;
-  roles: string[];
-  location: string;
-  subtitle: string;
+  tagline: string;
   avatarSrc?: string;
 }
 
-const { name, roles, location, subtitle, avatarSrc } = Astro.props;
+const { name, tagline, avatarSrc } = Astro.props;
 ---
 
 <section class="hero">
@@ -18,32 +16,37 @@ const { name, roles, location, subtitle, avatarSrc } = Astro.props;
       </div>
     )}
     <div class="hero-text">
-      <h1>
-        {name} is a{' '}
-        {roles.map((role, i) => (
-          <>
-            <span class="highlight">{role}</span>
-            {i < roles.length - 1 && ' and '}
-          </>
-        ))}
-        {' '}in {location}.
-      </h1>
-      <p class="subtitle">{subtitle}</p>
+      <h1>{name}</h1>
+      <p class="tagline">{tagline}</p>
+      <div class="hero-bio">
+        <div class="bio-item">
+          <span class="label">Currently /</span>
+          <span>Building <a href="#">Echoes</a></span>
+        </div>
+        <div class="bio-item">
+          <span class="label">Interests /</span>
+          <span>Bouldering, homelab, horror, computational biology, cooking & nutrition, 3D printing, learning</span>
+        </div>
+        <p class="bio-cta">Check posts, build along, or reach out to connect!</p>
+      </div>
     </div>
   </div>
 </section>
 
 <style>
   .hero {
-    background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end));
-    padding: 3rem 1.5rem;
+    max-width: 42rem;
+    margin: 0 auto;
+    padding: 0 1.5rem;
   }
 
   .hero-inner {
-    max-width: 42rem;
-    margin: 0 auto;
+    background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end));
+    border-radius: 1rem;
+    margin-top: 2rem;
+    padding: 2.5rem 2rem;
     display: flex;
-    align-items: center;
+    align-items: flex-start;
     gap: 2rem;
   }
 
@@ -60,31 +63,65 @@ const { name, roles, location, subtitle, avatarSrc } = Astro.props;
   }
 
   .hero-text h1 {
-    font-size: 1.5rem;
-    font-weight: 500;
+    font-size: 1.75rem;
+    font-weight: 700;
     color: white;
-    line-height: 1.5;
+    line-height: 1.2;
     margin: 0;
   }
 
-  .highlight {
-    display: inline-block;
-    border: 1px solid var(--highlight-border);
-    background: var(--highlight-bg);
-    border-radius: 9999px;
-    padding: 0.1em 0.6em;
+  .tagline {
+    margin-top: 0.5rem;
+    font-size: 1.05rem;
+    font-weight: 400;
+    color: rgba(255, 255, 255, 0.9);
+    line-height: 1.5;
   }
 
-  .subtitle {
-    margin-top: 0.75rem;
+  .hero-bio {
+    margin-top: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+
+  .bio-item {
+    font-size: 0.875rem;
     color: rgba(255, 255, 255, 0.75);
-    font-size: 1rem;
+  }
+
+  .label {
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.95);
+  }
+
+  .bio-item a {
+    color: rgba(255, 255, 255, 0.95);
+    text-decoration: underline;
+    text-decoration-color: rgba(255, 255, 255, 0.4);
+    text-underline-offset: 2px;
+  }
+
+  .bio-item a:hover {
+    text-decoration-color: rgba(255, 255, 255, 0.8);
+  }
+
+  .bio-cta {
+    margin-top: 0.75rem;
+    font-size: 0.825rem;
+    color: rgba(255, 255, 255, 0.55);
+    font-style: italic;
   }
 
   @media (max-width: 640px) {
     .hero-inner {
       flex-direction: column;
       text-align: center;
+      padding: 2rem 1.5rem;
+    }
+
+    .hero-avatar {
+      align-self: center;
     }
 
     .hero-avatar img {
@@ -93,7 +130,11 @@ const { name, roles, location, subtitle, avatarSrc } = Astro.props;
     }
 
     .hero-text h1 {
-      font-size: 1.25rem;
+      font-size: 1.5rem;
+    }
+
+    .hero-bio {
+      text-align: left;
     }
   }
 </style>

@@ -1,22 +1,18 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
-import Hero from '../components/Hero.astro';
-import Bio from '../components/Bio.astro';
-import PostList from '../components/PostList.astro';
-import { getCollection } from 'astro:content';
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Hero from "../components/Hero.astro";
+import PostList from "../components/PostList.astro";
+import { getCollection } from "astro:content";
 
-const posts = (await getCollection('blog'))
-  .filter(post => !post.data.draft)
-  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+const posts = (await getCollection("blog"))
+	.filter((post) => !post.data.draft)
+	.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 ---
 
 <BaseLayout>
-  <Hero
-    name="fshrr"
-    roles={['developer', 'writer']}
-    location="the internet"
-    subtitle="Anyway, here's a bunch of stuff I've written."
-  />
-  <Bio />
-  <PostList posts={posts} />
+	<Hero
+		name="Hi, I'm Fahim!"
+		tagline="Welcome to my “thinking out loud” space. I'm a Full Stack Machine Learning Engineer crafting apps with real human impact."
+	/>
+	<PostList posts={posts} />
 </BaseLayout>
