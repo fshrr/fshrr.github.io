@@ -7,12 +7,17 @@ import { getCollection } from "astro:content";
 const posts = (await getCollection("blog"))
 	.filter((post) => !post.data.draft)
 	.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+
+const featuredProjects = (await getCollection("projects"))
+	.filter((project) => !project.data.draft && project.data.isFeatured)
+	.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 ---
 
 <BaseLayout>
 	<Hero
 		name="Hi, I'm Fahim!"
-		tagline="Welcome to my “thinking out loud” space. I'm a Full Stack Machine Learning Engineer crafting apps with real human impact."
+		tagline={'Welcome to my \u201cthinking out loud\u201d space. I\u2019m a Full Stack Machine Learning Engineer crafting apps with real human impact.'}
+		featuredProjects={featuredProjects}
 	/>
 	<PostList posts={posts} />
 </BaseLayout>
