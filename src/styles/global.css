@@ -8,32 +8,24 @@
 
 :root {
   --bg-primary: #ffffff;
-  --bg-secondary: #f9fafb;
-  --text-primary: #1f2937;
-  --text-secondary: #6b7280;
-  --text-muted: #9ca3af;
-  --link-color: #3b82f6;
-  --link-hover: #2563eb;
-  --border-color: #e5e7eb;
-  --gradient-start: #7c3aed;
-  --gradient-end: #c026d3;
-  --highlight-bg: rgba(255, 255, 255, 0.1);
-  --highlight-border: rgba(255, 255, 255, 0.3);
+  --bg-secondary: #ffffff;
+  --text-primary: #222222;
+  --text-secondary: #888888;
+  --text-muted: #888888;
+  --link-color: #222222;
+  --link-hover: #888888;
+  --border-color: #888888;
 }
 
 .dark {
-  --bg-primary: #0a0a0a;
-  --bg-secondary: #111111;
-  --text-primary: #e5e7eb;
-  --text-secondary: #9ca3af;
-  --text-muted: #6b7280;
-  --link-color: #60a5fa;
-  --link-hover: #93bbfd;
-  --border-color: #1f2937;
-  --gradient-start: #6d28d9;
-  --gradient-end: #a21caf;
-  --highlight-bg: rgba(255, 255, 255, 0.08);
-  --highlight-border: rgba(255, 255, 255, 0.2);
+  --bg-primary: #181818;
+  --bg-secondary: #181818;
+  --text-primary: #eeeeee;
+  --text-secondary: #888888;
+  --text-muted: #888888;
+  --link-color: #eeeeee;
+  --link-hover: #888888;
+  --border-color: #888888;
 }
 
 html {

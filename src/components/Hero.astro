@@ -73,7 +73,7 @@ const { name, tagline, avatarSrc, featuredProjects = [] } = Astro.props;
   }
 
   .hero-inner {
-    background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end));
+    border: 2px solid var(--border-color);
     border-radius: 1rem;
     margin-top: 2rem;
     padding: 2.5rem 2rem;
@@ -91,7 +91,7 @@ const { name, tagline, avatarSrc, featuredProjects = [] } = Astro.props;
     height: 140px;
     border-radius: 9999px;
     object-fit: cover;
-    border: 3px solid rgba(255, 255, 255, 0.3);
+    border: 3px solid var(--border-color);
   }
 
   .hero-text {
@@ -101,7 +101,7 @@ const { name, tagline, avatarSrc, featuredProjects = [] } = Astro.props;
   .hero-text h1 {
     font-size: 1.75rem;
     font-weight: 700;
-    color: white;
+    color: var(--text-primary);
     line-height: 1.2;
     margin: 0;
   }
@@ -110,7 +110,7 @@ const { name, tagline, avatarSrc, featuredProjects = [] } = Astro.props;
     margin-top: 0.5rem;
     font-size: 1.05rem;
     font-weight: 400;
-    color: rgba(255, 255, 255, 0.9);
+    color: var(--text-secondary);
     line-height: 1.5;
   }
 
@@ -123,23 +123,23 @@ const { name, tagline, avatarSrc, featuredProjects = [] } = Astro.props;
 
   .bio-item {
     font-size: 0.875rem;
-    color: rgba(255, 255, 255, 0.75);
+    color: var(--text-secondary);
   }
 
   .label {
     font-weight: 600;
-    color: rgba(255, 255, 255, 0.95);
+    color: var(--text-primary);
   }
 
   .bio-item a {
-    color: rgba(255, 255, 255, 0.95);
+    color: var(--text-primary);
     text-decoration: underline;
-    text-decoration-color: rgba(255, 255, 255, 0.4);
+    text-decoration-color: var(--border-color);
     text-underline-offset: 2px;
   }
 
   .bio-item a:hover {
-    text-decoration-color: rgba(255, 255, 255, 0.8);
+    text-decoration-color: var(--text-secondary);
   }
 
   .bio-projects {
@@ -156,8 +156,8 @@ const { name, tagline, avatarSrc, featuredProjects = [] } = Astro.props;
 
   .project-card {
     display: block;
-    background: rgba(255, 255, 255, 0.08);
-    border: 1px solid rgba(255, 255, 255, 0.12);
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-color);
     border-radius: 0.5rem;
     padding: 0.5rem 0.65rem;
     transition: background 0.15s ease;
@@ -165,8 +165,7 @@ const { name, tagline, avatarSrc, featuredProjects = [] } = Astro.props;
   }
 
   .project-card:hover {
-    background: rgba(255, 255, 255, 0.14);
-    opacity: 1;
+    opacity: 0.7;
   }
 
   .project-card-header {
@@ -179,7 +178,7 @@ const { name, tagline, avatarSrc, featuredProjects = [] } = Astro.props;
   .project-card-title {
     font-size: 0.8rem;
     font-weight: 600;
-    color: rgba(255, 255, 255, 0.95);
+    color: var(--text-primary);
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
@@ -189,12 +188,12 @@ const { name, tagline, avatarSrc, featuredProjects = [] } = Astro.props;
     display: flex;
     gap: 0.35rem;
     flex-shrink: 0;
-    color: rgba(255, 255, 255, 0.5);
+    color: var(--text-muted);
   }
 
   .project-card-desc {
     font-size: 0.7rem;
-    color: rgba(255, 255, 255, 0.55);
+    color: var(--text-secondary);
     display: -webkit-box;
     -webkit-line-clamp: 1;
     -webkit-box-orient: vertical;
@@ -206,7 +205,7 @@ const { name, tagline, avatarSrc, featuredProjects = [] } = Astro.props;
   .bio-cta {
     margin-top: 0.75rem;
     font-size: 0.825rem;
-    color: rgba(255, 255, 255, 0.55);
+    color: var(--text-muted);
     font-style: italic;
   }
 
